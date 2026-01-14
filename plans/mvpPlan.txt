@@ -1,0 +1,62 @@
+Plan: MVP Implementation Roadmap (with Containerization)
+Create a fully containerized Indoor Navigation Platform MVP from day one. Deploy locally via Docker Compose, then push to cloud registry for production deployment. Infrastructure-as-code ensures consistency across dev, staging, and production.
+
+Steps
+Initialize project structure & Docker foundation — Set up Git repo, folder organization (backend/, frontend/, docker/, docs/), root docker-compose.yml for local dev, and foundational README with MVP scope, tech stack, and container architecture.
+
+Create Docker images & docker-compose setup — Write Dockerfiles (ASP.NET Core backend, Angular frontend build stage), docker-compose.yml with services (backend, frontend, PostgreSQL + PostGIS, GDAL sidecar), environment configs (.env), and local dev startup script.
+
+Set up ASP.NET Core backend — Create .NET 8 REST API project with project structure (Controllers, Services, Models, Data, CAD), PostgreSQL connection string from Docker env vars, GDAL/OGR CLI wrapper utility, and health check endpoint.
+
+Set up PostgreSQL + PostGIS in Docker — Create custom Dockerfile extending postgres:latest with PostGIS, design core schema (admins, domains, buildings, floors, map_features), add SQL initialization scripts, and migration structure (Entity Framework Core or SQL scripts).
+
+Set up Angular frontend — Initialize Angular 18+ standalone project, configure Leaflet + leaflet-draw, folder structure (services, components, models), signals-based state management, and build for production (multi-stage Docker build).
+
+Implement admin authentication & domain management — Backend: login, JWT tokens, domain CRUD; Frontend: login page, domain dashboard; Database: admin/domain tables; All containerized & environment-aware.
+
+Implement blueprint upload & CAD processing pipeline — Backend: file upload endpoint, GDAL/OGR CLI integration via Docker (DWG → GeoJSON), layer filtering, GeoJSON normalization & PostGIS storage; Test with sample blueprints in container.
+
+Implement map editor (basic) — Frontend: Leaflet map display of GeoJSON, draw/edit tools, layer visibility toggle, floor switching; Backend: CRUD endpoints for map features, version tracking; Containerized and tested locally.
+
+Implement map publishing & versioning — Backend: version snapshot logic, publish/unpublish endpoints; Frontend: publish UI; Database: versioning table; Container image ready for cloud.
+
+Implement user navigation (basic) — Frontend: map view for users, destination search, route visualization (straight-line pathfinding); Backend: search endpoint, route endpoint; End-to-end testing in Docker Compose.
+
+Set up container registry & cloud deployment — Choose cloud platform (AWS ECR + ECS, Azure Container Registry + ACI, GCP Artifact Registry + Cloud Run), create CI/CD pipeline (GitHub Actions or similar), push images to registry, deploy docker-compose or Kubernetes manifest to cloud.
+
+End-to-end testing, docs & deployment guide — Test full workflow locally (docker-compose), document APIs, create admin & user guides, deployment playbook for cloud (scaling, env vars, secrets management), backup/restore procedures.
+
+Further Considerations
+Cloud platform choice? Option A: AWS (ECS/EKS, RDS for PostgreSQL) / Option B: Azure (ACI/AKS, Azure Database) / Option C: GCP (Cloud Run, Cloud SQL) — Recommend Option A (AWS) for ecosystem maturity; finalize based on your existing cloud presence.
+
+Container registry? Option A: Docker Hub (simple, public/private) / Option B: Cloud-native registries (ECR, ACR, Artifact Registry) / Option C: Self-hosted (GitLab Container Registry) — Recommend Option B (paired with your cloud choice) for security & cost.
+
+Orchestration for MVP? Option A: Docker Compose only (simplest for initial cloud) / Option B: Kubernetes (overkill for MVP) — Recommend Option A initially; upgrade to K8s during scale-up phase.
+
+Database persistence in production? Option A: Managed cloud database (RDS, Azure Database, Cloud SQL) + Docker for app services only / Option B: PostgreSQL container in production (risky, not recommended) — Strongly recommend Option A for data durability.
+
+Environment management? Option A: .env files (development) + cloud secrets manager (AWS Secrets Manager, Azure Key Vault) for production / Option B: ConfigMaps only — Recommend Option A for security best practices.
+
+Local Dev Set ===================================
+
+Initialize project structure & Docker foundation — Set up Git repo, folder organization (backend/, frontend/, docker/, docs/), root docker-compose.yml for local dev, and foundational README with MVP scope, tech stack, and local deployment instructions.
+
+Create Docker images & docker-compose setup — Write Dockerfiles (ASP.NET Core backend, Angular frontend build stage), docker-compose.yml with services (backend, frontend, PostgreSQL + PostGIS, GDAL sidecar), environment configs (.env), and local startup script.
+
+Set up ASP.NET Core backend — Create .NET 8 REST API project with project structure (Controllers, Services, Models, Data, CAD), PostgreSQL connection string from Docker env vars, GDAL/OGR CLI wrapper utility, and health check endpoint.
+
+Set up PostgreSQL + PostGIS in Docker — Create custom Dockerfile extending postgres:latest with PostGIS, design core schema (admins, domains, buildings, floors, map_features), add SQL initialization scripts, and migration structure (Entity Framework Core or SQL scripts).
+
+Set up Angular frontend — Initialize Angular 18+ standalone project, configure Leaflet + leaflet-draw, folder structure (services, components, models), signals-based state management, and build for production (multi-stage Docker build).
+
+Implement admin authentication & domain management — Backend: login, JWT tokens, domain CRUD; Frontend: login page, domain dashboard; Database: admin/domain tables; All containerized & environment-aware.
+
+Implement blueprint upload & CAD processing pipeline — Backend: file upload endpoint, GDAL/OGR CLI integration via Docker (DWG → GeoJSON), layer filtering, GeoJSON normalization & PostGIS storage; Test with sample blueprints in container.
+
+Implement map editor (basic) — Frontend: Leaflet map display of GeoJSON, draw/edit tools, layer visibility toggle, floor switching; Backend: CRUD endpoints for map features, version tracking; Containerized and tested locally.
+
+Implement map publishing & versioning — Backend: version snapshot logic, publish/unpublish endpoints; Frontend: publish UI; Database: versioning table; Container image tested locally.
+
+Implement user navigation (basic) — Frontend: map view for users, destination search, route visualization (straight-line pathfinding); Backend: search endpoint, route endpoint; End-to-end testing in Docker Compose.
+
+End-to-end testing, documentation & local deployment guide — Test full workflow locally (docker-compose up), document APIs, create admin & user guides, local deployment playbook (startup, shutdown, data backup, logs), troubleshooting guide.
